@@ -1502,11 +1502,11 @@
                   <textarea id="cfMessage" name="message" required placeholder="Describe your project or question"></textarea>
                 </div>
               </div>
-              <button class="btn btn-pink" type="submit" style="margin-top:20px">Prepare My Message
+              <button class="btn btn-pink" type="submit" style="margin-top:20px">Send My Message
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
               </button>
               <p class="form-status" id="formStatus" role="status"></p>
-              <p class="form-note">This downloads your message as a text file, ready to send — nothing is stored or sent by this page.</p>
+              <p class="form-note">This opens your email app with a message addressed to abdelwahab.darifi@gmail.com — tap Send there and it lands in his inbox. Nothing is stored by this page.</p>
             </form>
           </div>
         </div>
@@ -1662,7 +1662,10 @@
           window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
         });
 
-        /* contact form -> downloadable message file (no server) */
+        /* contact form -> opens the visitor's email app addressed to
+           Abdelwahab, so the message lands in abdelwahab.darifi@gmail.com.
+           The site has no server, so it cannot send email by itself: the
+           visitor taps Send in their own email app to deliver it. */
         document.getElementById("contactForm").addEventListener("submit", function (e) {
           e.preventDefault();
           var name = document.getElementById("cfName").value.trim();
@@ -1680,15 +1683,12 @@
             status.textContent = "That email address does not look complete — please check it.";
             return;
           }
-          var text = "To: Abdelwahab Darifi <abdelwahab.darifi@gmail.com>\nFrom: " + name + " <" + email + ">\nSubject: " + subject + "\n\n" + message + "\n";
-          var blob = new Blob([text], { type: "text/plain" });
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = "message-for-abdelwahab-darifi.txt";
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+          var mailto = "mailto:abdelwahab.darifi@gmail.com"
+            + "?subject=" + encodeURIComponent("Portfolio: " + subject)
+            + "&body=" + encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+          window.location.href = mailto;
           status.style.color = "#8fd07a";
-          status.textContent = "Your message file is downloaded and ready to send. Thank you, " + name.split(" ")[0] + ".";
+          status.textContent = "Opening your email app with a message to Abdelwahab — tap Send there and it will arrive in his inbox. Thank you, " + name.split(" ")[0] + ".";
         });
       })();
     </script>
