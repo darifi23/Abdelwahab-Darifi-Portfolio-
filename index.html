@@ -63,6 +63,11 @@
       /* ---------- header ---------- */
       header{
         position:sticky;top:0;z-index:100;
+        /* Keep the logo / name / menu below the phone's clock & battery
+           icons: in the APK the WebView draws edge-to-edge under the
+           Android status bar, so the header needs the top safe-area inset.
+           In a normal browser the inset is 0, so nothing changes there. */
+        padding-top:env(safe-area-inset-top,0px);
         background:rgba(10,10,15,.86);backdrop-filter:blur(14px);
         border-bottom:1px solid var(--line);
       }
@@ -495,14 +500,14 @@
 
       /* ============ POLISH v5 — design, logos, React islands, responsive ============ */
       :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
-      section[id],footer[id]{scroll-margin-top:86px}
+      section[id],footer[id]{scroll-margin-top:calc(86px + env(safe-area-inset-top,0px))}
       ::-webkit-scrollbar{width:10px}
       ::-webkit-scrollbar-track{background:var(--bg)}
       ::-webkit-scrollbar-thumb{background:#2c2c38;border-radius:8px;border:2px solid var(--bg)}
       ::-webkit-scrollbar-thumb:hover{background:var(--pink-dark)}
 
       /* scroll progress + header state */
-      #scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--pink);z-index:130;box-shadow:0 0 12px var(--pink-glow)}
+      #scrollProgress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--pink);z-index:130;box-shadow:0 0 12px var(--pink-glow)}
       header{transition:box-shadow .25s ease}
       header.scrolled{box-shadow:0 12px 34px -18px rgba(0,0,0,.85)}
       header.scrolled .header-in{min-height:62px}
@@ -672,9 +677,9 @@
       }
       /* hero fills the first screen and centres its content on any device */
       .hero{
-        min-height:calc(100vh - 72px);
-        min-height:calc(100svh - 72px);
-        min-height:calc(100dvh - 72px);
+        min-height:calc(100vh - 72px - env(safe-area-inset-top,0px));
+        min-height:calc(100svh - 72px - env(safe-area-inset-top,0px));
+        min-height:calc(100dvh - 72px - env(safe-area-inset-top,0px));
         width:100%;
       }
       .hero-inner{width:100%;align-items:stretch}
@@ -714,9 +719,9 @@
         .brand-mark{width:40px;height:40px;border-radius:11px}
         .burger{flex:none}
         .hero{
-          min-height:calc(100vh - 64px);
-          min-height:calc(100svh - 64px);
-          min-height:calc(100dvh - 64px);
+          min-height:calc(100vh - 64px - env(safe-area-inset-top,0px));
+          min-height:calc(100svh - 64px - env(safe-area-inset-top,0px));
+          min-height:calc(100dvh - 64px - env(safe-area-inset-top,0px));
         }
         .hero-shape{right:-45%;width:95%}
         .hero-inner{padding:36px 0 28px;justify-content:center}
