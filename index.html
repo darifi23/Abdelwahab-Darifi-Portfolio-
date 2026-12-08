@@ -776,6 +776,30 @@
         header,.float-btns,#foil-canvas,.grain,#scrollProgress,#toast,.rx-bar,.rx-meta{display:none!important}
         body{background:#fff;color:#222}
       }
+
+      /* ============ FIX — rotating role line must never clip on phones ============
+         The longest role, "AI & Automation Enthusiast", was wider than a phone
+         screen on one line, so its tail ran past the right edge and the hero's
+         overflow:hidden cut it off mid-word. On small screens the line now uses
+         a smaller size, is free to wrap onto a second line, and the typed word
+         itself may break anywhere as a last resort — so no character, including
+         the blinking cursor, is ever clipped or hidden. Nothing else changes. */
+      @media (max-width:760px){
+        .role-line{
+          font-size:clamp(18px,5.2vw,23px);
+          line-height:1.3;
+          max-width:100%;
+          white-space:normal;
+          overflow-wrap:break-word;
+        }
+        .role-word{
+          overflow-wrap:anywhere;
+          word-break:break-word;
+        }
+      }
+      @media (max-width:420px){
+        .role-line{font-size:clamp(17px,5vw,20px)}
+      }
     </style>
   </head>
   <body>
