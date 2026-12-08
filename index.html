@@ -808,6 +808,156 @@
       @media (max-width:760px){
         .hero-inner{padding-top:64px}
       }
+
+      /* ============ MOTION v7 — beautiful, smooth, tasteful motion everywhere ============
+         Same content, same colours, same photos. Only movement changes:
+         hero entrance + float + parallax, scroll reveals for every section,
+         hover lift & glow, animated accent bars & counters, smooth scroll.
+         Fast (0.45–0.9s reveals), gentle floats (6–10s), fully disabled
+         when the visitor prefers reduced motion. */
+      html{scroll-padding-top:88px}
+      @media (max-width:760px){html{scroll-padding-top:76px}}
+
+      /* --- keyframes --- */
+      @keyframes heroItemIn{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+      @keyframes shapeDrift{0%,100%{transform:rotate(18deg) translate3d(0,0,0)}50%{transform:rotate(18deg) translate3d(-10px,-16px,0)}}
+      @keyframes foilFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+      @keyframes portraitDrift{0%,100%{transform:scale(1.03) translateY(0)}50%{transform:scale(1.03) translateY(-8px)}}
+      @keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+      @keyframes floatSoftSm{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+      @keyframes cueBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+      @keyframes dotPulse{0%{box-shadow:0 0 0 0 var(--pink-glow)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+      @keyframes headerDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+      @keyframes shineSweep{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+      @keyframes glowPulse{0%,100%{box-shadow:0 8px 24px -8px var(--pink-glow)}50%{box-shadow:0 10px 30px -6px rgba(255,1,79,.48)}}
+
+      /* --- header entrance --- */
+      header{animation:headerDrop .6s cubic-bezier(.22,.8,.3,1) both}
+      .brand-mark{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease}
+      .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06);box-shadow:0 10px 28px -6px var(--pink-glow)}
+
+      /* --- hero entrance: staggered fade + rise + de-blur --- */
+      .hero-hello{animation:heroItemIn .7s cubic-bezier(.22,.8,.3,1) .05s both}
+      .hero h1{animation:heroItemIn .8s cubic-bezier(.22,.8,.3,1) .14s both}
+      .role-line{animation:heroItemIn .8s cubic-bezier(.22,.8,.3,1) .24s both}
+      .hero-intro{animation:heroItemIn .8s cubic-bezier(.22,.8,.3,1) .34s both}
+      .hero-actions{animation:heroItemIn .8s cubic-bezier(.22,.8,.3,1) .44s both}
+      .hero-hint{animation:heroItemIn .8s cubic-bezier(.22,.8,.3,1) .54s both}
+      .hero-cards .mini-card{animation:heroItemIn .75s cubic-bezier(.22,.8,.3,1) both}
+      .hero-cards .mini-card:nth-child(1){animation-delay:.52s}
+      .hero-cards .mini-card:nth-child(2){animation-delay:.60s}
+      .hero-cards .mini-card:nth-child(3){animation-delay:.68s}
+      .hero-cards .mini-card:nth-child(4){animation-delay:.76s}
+      .scroll-cue{animation:heroItemIn .8s cubic-bezier(.22,.8,.3,1) .86s both}
+      .hero-hello .dot{animation:dotPulse 2.4s ease-out infinite}
+
+      /* --- hero float & parallax layers (JS drives --px/--py/--sy) --- */
+      .hero{--px:0;--py:0;--sy:0}
+      .hero-shape{animation:shapeDrift 11s ease-in-out infinite;will-change:transform}
+      .hero-inner{will-change:transform}
+      #foil-canvas{animation:foilFloat 9s ease-in-out infinite;will-change:transform}
+      .scroll-cue svg{animation:cueBounce 2s ease-in-out infinite}
+
+      /* --- portrait float (About) --- */
+      .monogram-panel.has-photo .about-photo{animation:portraitDrift 9s ease-in-out infinite;will-change:transform}
+      .badge-card{animation:floatSoft 6.5s ease-in-out .8s infinite}
+      .monogram-panel{transition:box-shadow .35s ease,border-color .35s ease}
+      .monogram-panel:hover{border-color:#ff014f66;box-shadow:0 24px 50px -22px rgba(0,0,0,.85),0 0 0 1px rgba(255,1,79,.08)}
+
+      /* --- reveals: smoother, with a soft de-blur --- */
+      .reveal{opacity:0;transform:translateY(28px);filter:blur(5px);transition:opacity .85s cubic-bezier(.22,.8,.3,1),transform .85s cubic-bezier(.22,.8,.3,1),filter .85s cubic-bezier(.22,.8,.3,1)}
+      .reveal.in{opacity:1;transform:none;filter:blur(0)}
+      /* section label line grows in when its head reveals */
+      .sec-head .label::before,.reveal .label::before{transition:width .8s cubic-bezier(.22,.8,.3,1) .15s}
+      .sec-head:not(.in) .label::before{width:10px}
+      /* staggered children inside revealed grids (JS sets transition-delay directly) */
+
+      /* --- buttons: lift, glow & a single shine sweep on hover --- */
+      .btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.22,.8,.3,1),background .25s ease,box-shadow .3s ease,border-color .25s ease,color .25s ease}
+      .btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
+      .btn:hover::after{animation:shineSweep .7s ease}
+      .btn-pink:hover{transform:translateY(-3px);box-shadow:0 20px 38px -12px var(--pink-glow),0 0 26px rgba(255,1,79,.28)}
+      .btn-ghost:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(0,0,0,.8),0 0 18px rgba(255,1,79,.14)}
+      .btn:active{transform:translateY(-1px) scale(.98)}
+
+      /* --- cards: lift + glow everywhere it belongs --- */
+      .mini-card,.work-card,.focus-card,.skill-card,.lang-card,.bg-col,.vision-card,.skill-group,.contact-info,form.contact-form,.cv-card{
+        transition:transform .3s cubic-bezier(.22,.8,.3,1),border-color .3s ease,box-shadow .35s ease;
+      }
+      .mini-card:hover{transform:translateY(-6px);box-shadow:0 20px 38px -18px rgba(0,0,0,.85),0 0 22px rgba(255,1,79,.16)}
+      .mini-card:hover .ic{animation:floatSoftSm 2.2s ease-in-out infinite}
+      .work-card:hover{transform:translateY(-7px);border-color:#ff014f99;box-shadow:0 26px 50px -20px rgba(0,0,0,.88),0 0 0 1px rgba(255,1,79,.10),0 16px 38px -14px var(--pink-glow)}
+      .work-art .art-img{transition:transform .65s cubic-bezier(.22,.8,.3,1)}
+      .work-card:hover .art-img{transform:scale(1.045)}
+      .work-card:hover .art-img.contain{transform:scale(1.03)}
+      .focus-card:hover{transform:translateY(-6px);box-shadow:0 22px 42px -20px rgba(0,0,0,.85),0 0 22px rgba(255,1,79,.14)}
+      .skill-card{transition:transform .3s cubic-bezier(.22,.8,.3,1),border-color .3s ease,box-shadow .35s ease}
+      .skill-card:hover{transform:translateY(-5px);box-shadow:0 20px 38px -18px rgba(0,0,0,.85),0 0 20px rgba(255,1,79,.13)}
+      .lang-card:hover,.skill-group:hover{transform:translateY(-4px);border-color:#ff014f77;box-shadow:0 16px 32px -18px rgba(0,0,0,.8)}
+      .bg-col:hover,.vision-card:hover{border-color:#ff014f55;box-shadow:0 20px 40px -22px rgba(0,0,0,.85)}
+      .cv-card:hover{border-color:#ff014f66}
+      .service-row{transition:transform .3s cubic-bezier(.22,.8,.3,1),border-color .3s ease,box-shadow .35s ease}
+      .service-row:hover{transform:translateX(6px);box-shadow:0 20px 40px -20px rgba(0,0,0,.85)}
+      .car-btn{transition:transform .25s cubic-bezier(.22,.8,.3,1),background .25s ease,border-color .25s ease,box-shadow .3s ease}
+      .car-btn:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 12px 26px -10px var(--pink-glow)}
+      .rx-pill{transition:transform .22s cubic-bezier(.22,.8,.3,1),background .22s ease,border-color .22s ease,color .22s ease,box-shadow .3s ease}
+      .rx-pill:hover{transform:translateY(-2px)}
+      .rx-pill.on{box-shadow:0 12px 26px -10px var(--pink-glow),0 0 16px rgba(255,1,79,.18)}
+      .float-btn{transition:transform .25s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,background .25s ease,border-color .25s ease,color .25s ease}
+      .float-btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 18px 34px -10px var(--pink-glow),0 0 20px rgba(255,1,79,.22)}
+      /* logos: gentle lift, never distorted */
+      .entry-logo{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease}
+      .entry-logo:hover{transform:translateY(-4px);box-shadow:0 16px 32px -14px rgba(0,0,0,.45)}
+      .work-link{transition:gap .25s ease,color .2s ease}
+      .work-link:hover{gap:12px}
+      nav.main-nav a{transition:color .2s ease,background .2s ease,transform .2s ease}
+      .footer-grid a{transition:color .2s ease,transform .25s ease}
+      .footer-grid a:hover{transform:translateX(4px)}
+
+      /* --- animated accent bars (decorative — no invented percentages) ---
+         A pink line that sweeps in under each skill group / language card /
+         skill card the first time it scrolls into view, plus the stats rule
+         growing to full width. Purely a motion accent tied to the reveal. */
+      .skill-group,.lang-card,.skill-card{position:relative}
+      .skill-group::after,.lang-card::after,.skill-card::after{
+        content:"";position:absolute;left:22px;right:22px;bottom:0;height:2px;border-radius:2px;
+        background:linear-gradient(90deg,var(--pink),rgba(255,1,79,.15));
+        transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.22,.8,.3,1) .2s;
+      }
+      .skill-card::after{left:26px;right:26px}
+      .in .skill-group::after,.in .lang-card::after,.lang-card.in::after,.skill-group.in::after{transform:scaleX(1)}
+      .skill-card.bar-in::after{transform:scaleX(1)}
+      .stat .rule{width:0;transition:width .9s cubic-bezier(.22,.8,.3,1) .15s}
+      .stat.in .rule,.stats-grid.in .stat .rule{width:44px}
+      .stat .num{display:inline-block;transition:transform .5s cubic-bezier(.22,.8,.3,1)}
+      .stat.in .num{animation:floatSoftSm .6s ease both}
+
+      /* --- inputs: soft focus glow --- */
+      .field input,.field textarea{transition:border-color .25s ease,box-shadow .3s ease}
+      .field input:focus,.field textarea:focus{box-shadow:0 0 0 4px rgba(255,1,79,.14),0 0 20px rgba(255,1,79,.10)}
+
+      /* touch devices: no hover lift sticking after a tap */
+      @media (hover:none){
+        .work-card:hover,.focus-card:hover,.mini-card:hover,.skill-card:hover{transform:none}
+        .btn:hover::after{animation:none}
+      }
+      /* small screens: floats get smaller so nothing feels busy */
+      @media (max-width:760px){
+        #foil-canvas{animation-duration:11s}
+        .badge-card{animation-duration:7.5s}
+        .service-row:hover{transform:none}
+      }
+      @media (prefers-reduced-motion:reduce){
+        header,.hero-hello,.hero h1,.role-line,.hero-intro,.hero-actions,.hero-hint,
+        .hero-cards .mini-card,.scroll-cue,.hero-shape,#foil-canvas,
+        .monogram-panel.has-photo .about-photo,.badge-card,.scroll-cue svg,
+        .hero-hello .dot,.mini-card:hover .ic,.stat.in .num{animation:none!important}
+        .reveal{opacity:1;transform:none;filter:none;transition:none}
+        .skill-group::after,.lang-card::after,.skill-card::after{transform:scaleX(1);transition:none}
+        .stat .rule{width:44px;transition:none}
+        .btn::after{display:none}
+        html{scroll-behavior:auto}
+      }
     </style>
   </head>
   <body>
@@ -2223,6 +2373,119 @@
           msg.addEventListener("input", function () {
             counter.textContent = msg.value.length ? msg.value.length + " characters — the more detail, the better the reply." : "";
           });
+        }
+      })();
+    </script>
+
+    <script>
+      /* ============ Motion v7 engine: parallax, stagger, skill bars ============
+         Uses the CSS `translate` property for parallax so it composes with
+         the float animations (which use `transform`) instead of fighting them.
+         Everything here is skipped when reduced motion is preferred. */
+      (function () {
+        "use strict";
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+        /* --- stagger delays for revealed groups beyond the original set --- */
+        document.querySelectorAll(".skill-groups, .bg-grid, .vision-grid, .contact-grid, .footer-grid, .about-grid").forEach(function (grid) {
+          Array.prototype.forEach.call(grid.children, function (child, i) {
+            child.style.setProperty("--d", Math.min(i * 80, 320) + "ms");
+            if (child.classList && child.classList.contains("reveal")) child.style.transitionDelay = Math.min(i * 80, 320) + "ms";
+          });
+        });
+        /* service rows stagger among themselves */
+        document.querySelectorAll(".service-row.reveal").forEach(function (row, i) {
+          row.style.transitionDelay = Math.min(i * 90, 270) + "ms";
+        });
+
+        /* --- stats: grow the pink rules when the strip reveals --- */
+        var statsGrid = document.querySelector(".stats-grid");
+        if (statsGrid && "IntersectionObserver" in window) {
+          var sObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                statsGrid.classList.add("in");
+                statsGrid.querySelectorAll(".stat").forEach(function (s, i) {
+                  setTimeout(function () { s.classList.add("in"); }, i * 110);
+                });
+                sObs.disconnect();
+              }
+            });
+          }, { threshold: 0.25 });
+          sObs.observe(statsGrid);
+          if (reduceMotion) { statsGrid.classList.add("in"); statsGrid.querySelectorAll(".stat").forEach(function (s) { s.classList.add("in"); }); }
+        }
+
+        /* --- skill cards: sweep the accent bar in, staggered, on first view --- */
+        var carousel = document.getElementById("skillCarousel");
+        if (carousel && "IntersectionObserver" in window) {
+          var cObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                carousel.querySelectorAll(".skill-card").forEach(function (card, i) {
+                  setTimeout(function () { card.classList.add("bar-in"); }, reduceMotion ? 0 : i * 110);
+                });
+                cObs.disconnect();
+              }
+            });
+          }, { threshold: 0.2 });
+          cObs.observe(carousel);
+        } else if (carousel) {
+          carousel.querySelectorAll(".skill-card").forEach(function (c) { c.classList.add("bar-in"); });
+        }
+
+        if (reduceMotion) return; /* floats are CSS-disabled too; nothing else to run */
+
+        /* --- hero parallax: scroll drift + gentle pointer drift (desktop) ---
+           Scroll: hero copy drifts up slower than the page, foil & shape
+           drift the other way — a subtle depth feel, capped so text never
+           overlaps the next section. Pointer: foil leans a few px toward
+           the cursor. Both go through rAF and lerp for smoothness. */
+        var hero = document.querySelector(".hero");
+        var heroInner = document.querySelector(".hero-inner");
+        var shape = document.querySelector(".hero-shape");
+        var foil = document.getElementById("foil-canvas");
+        if (!hero) return;
+        var tmx = 0, tmy = 0, mx = 0, my = 0, ticking = false;
+        if (finePointer) {
+          hero.addEventListener("pointermove", function (ev) {
+            var r = hero.getBoundingClientRect();
+            tmx = ((ev.clientX - r.left) / r.width - 0.5) * 2;  /* -1..1 */
+            tmy = ((ev.clientY - r.top) / r.height - 0.5) * 2;
+          }, { passive: true });
+          hero.addEventListener("pointerleave", function () { tmx = 0; tmy = 0; }, { passive: true });
+        }
+        function applyParallax() {
+          ticking = false;
+          mx += (tmx - mx) * 0.06;
+          my += (tmy - my) * 0.06;
+          var sy = Math.min(window.scrollY || 0, window.innerHeight || 0);
+          if (heroInner) heroInner.style.translate = "0px " + (sy * 0.10).toFixed(1) + "px";
+          if (shape) shape.style.translate = (mx * -10).toFixed(1) + "px " + (sy * 0.06 + my * -6).toFixed(1) + "px";
+          if (foil) foil.style.translate = (mx * 8).toFixed(1) + "px " + (my * 6 - sy * 0.04).toFixed(1) + "px";
+          if (Math.abs(tmx - mx) > 0.001 || Math.abs(tmy - my) > 0.001) requestTick();
+        }
+        function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(applyParallax); } }
+        window.addEventListener("scroll", requestTick, { passive: true });
+        if (finePointer) hero.addEventListener("pointermove", requestTick, { passive: true });
+        applyParallax();
+
+        /* --- about portrait: very subtle scroll parallax on the photo --- */
+        var panel = document.querySelector(".monogram-panel.has-photo");
+        var photo = document.querySelector(".about-photo");
+        if (panel && photo) {
+          var pTick = false;
+          function photoParallax() {
+            pTick = false;
+            var r = panel.getBoundingClientRect();
+            var vh = window.innerHeight || 0;
+            if (r.bottom < 0 || r.top > vh) return;
+            var p = (r.top + r.height / 2 - vh / 2) / vh; /* -0.5..0.5 in view */
+            photo.style.translate = "0px " + (p * -14).toFixed(1) + "px";
+          }
+          window.addEventListener("scroll", function () { if (!pTick) { pTick = true; requestAnimationFrame(photoParallax); } }, { passive: true });
+          photoParallax();
         }
       })();
     </script>
