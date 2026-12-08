@@ -800,6 +800,14 @@
       @media (max-width:420px){
         .role-line{font-size:clamp(17px,5vw,20px)}
       }
+
+      /* ============ FIX — a little more breathing room above the hero on phones ============
+         The "HELLO, I'M ABDELWAHAB DARIFI" line sat too close to the sticky
+         header on phone screens. Add a comfortable extra gap above the hero
+         content on small screens only; desktop and tablet are unchanged. */
+      @media (max-width:760px){
+        .hero-inner{padding-top:64px}
+      }
     </style>
   </head>
   <body>
