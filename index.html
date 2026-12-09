@@ -63,11 +63,6 @@
       /* ---------- header ---------- */
       header{
         position:sticky;top:0;z-index:100;
-        /* Keep the logo / name / menu below the phone's clock & battery
-           icons: in the APK the WebView draws edge-to-edge under the
-           Android status bar, so the header needs the top safe-area inset.
-           In a normal browser the inset is 0, so nothing changes there. */
-        padding-top:env(safe-area-inset-top,0px);
         background:rgba(10,10,15,.86);backdrop-filter:blur(14px);
         border-bottom:1px solid var(--line);
       }
@@ -500,14 +495,14 @@
 
       /* ============ POLISH v5 — design, logos, React islands, responsive ============ */
       :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
-      section[id],footer[id]{scroll-margin-top:calc(86px + env(safe-area-inset-top,0px))}
+      section[id],footer[id]{scroll-margin-top:86px}
       ::-webkit-scrollbar{width:10px}
       ::-webkit-scrollbar-track{background:var(--bg)}
       ::-webkit-scrollbar-thumb{background:#2c2c38;border-radius:8px;border:2px solid var(--bg)}
       ::-webkit-scrollbar-thumb:hover{background:var(--pink-dark)}
 
       /* scroll progress + header state */
-      #scrollProgress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--pink);z-index:130;box-shadow:0 0 12px var(--pink-glow)}
+      #scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--pink);z-index:130;box-shadow:0 0 12px var(--pink-glow)}
       header{transition:box-shadow .25s ease}
       header.scrolled{box-shadow:0 12px 34px -18px rgba(0,0,0,.85)}
       header.scrolled .header-in{min-height:62px}
@@ -677,9 +672,9 @@
       }
       /* hero fills the first screen and centres its content on any device */
       .hero{
-        min-height:calc(100vh - 72px - env(safe-area-inset-top,0px));
-        min-height:calc(100svh - 72px - env(safe-area-inset-top,0px));
-        min-height:calc(100dvh - 72px - env(safe-area-inset-top,0px));
+        min-height:calc(100vh - 72px);
+        min-height:calc(100svh - 72px);
+        min-height:calc(100dvh - 72px);
         width:100%;
       }
       .hero-inner{width:100%;align-items:stretch}
@@ -719,9 +714,9 @@
         .brand-mark{width:40px;height:40px;border-radius:11px}
         .burger{flex:none}
         .hero{
-          min-height:calc(100vh - 64px - env(safe-area-inset-top,0px));
-          min-height:calc(100svh - 64px - env(safe-area-inset-top,0px));
-          min-height:calc(100dvh - 64px - env(safe-area-inset-top,0px));
+          min-height:calc(100vh - 64px);
+          min-height:calc(100svh - 64px);
+          min-height:calc(100dvh - 64px);
         }
         .hero-shape{right:-45%;width:95%}
         .hero-inner{padding:36px 0 28px;justify-content:center}
@@ -1502,11 +1497,11 @@
                   <textarea id="cfMessage" name="message" required placeholder="Describe your project or question"></textarea>
                 </div>
               </div>
-              <button class="btn btn-pink" type="submit" style="margin-top:20px">Send My Message
+              <button class="btn btn-pink" type="submit" style="margin-top:20px">Prepare My Message
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
               </button>
               <p class="form-status" id="formStatus" role="status"></p>
-              <p class="form-note">This opens your email app with a message addressed to abdelwahab.darifi@gmail.com — tap Send there and it lands in his inbox. Nothing is stored by this page.</p>
+              <p class="form-note">This downloads your message as a text file, ready to send — nothing is stored or sent by this page.</p>
             </form>
           </div>
         </div>
@@ -1662,10 +1657,7 @@
           window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
         });
 
-        /* contact form -> opens the visitor's email app addressed to
-           Abdelwahab, so the message lands in abdelwahab.darifi@gmail.com.
-           The site has no server, so it cannot send email by itself: the
-           visitor taps Send in their own email app to deliver it. */
+        /* contact form -> downloadable message file (no server) */
         document.getElementById("contactForm").addEventListener("submit", function (e) {
           e.preventDefault();
           var name = document.getElementById("cfName").value.trim();
@@ -1683,12 +1675,15 @@
             status.textContent = "That email address does not look complete — please check it.";
             return;
           }
-          var mailto = "mailto:abdelwahab.darifi@gmail.com"
-            + "?subject=" + encodeURIComponent("Portfolio: " + subject)
-            + "&body=" + encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
-          window.location.href = mailto;
+          var text = "To: Abdelwahab Darifi <abdelwahab.darifi@gmail.com>\nFrom: " + name + " <" + email + ">\nSubject: " + subject + "\n\n" + message + "\n";
+          var blob = new Blob([text], { type: "text/plain" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "message-for-abdelwahab-darifi.txt";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
           status.style.color = "#8fd07a";
-          status.textContent = "Opening your email app with a message to Abdelwahab — tap Send there and it will arrive in his inbox. Thank you, " + name.split(" ")[0] + ".";
+          status.textContent = "Your message file is downloaded and ready to send. Thank you, " + name.split(" ")[0] + ".";
         });
       })();
     </script>
@@ -2093,9 +2088,9 @@
           camera.updateProjectionMatrix();
           /* on narrow screens the cloth drops to the lower hero, behind the
              service cards, so its print never crosses the headline or intro */
-          cloth.position.x = w < 760 ? 0 : 1.08;
-          cloth.position.y = w < 760 ? -1.02 : 0.05;
-          cloth.scale.setScalar(w < 760 ? 0.85 : 1);
+          cloth.position.x = w <= 1020 ? 0 : 1.6;
+          cloth.position.y = w <= 1020 ? -1.02 : 0.05;
+          cloth.scale.setScalar(w <= 1020 ? 0.85 : 0.8);
         }
         window.addEventListener("resize", resize);
         resize();
