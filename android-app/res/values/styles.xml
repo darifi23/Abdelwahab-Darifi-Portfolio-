@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0b0b10</item>
+        <!-- Solid dark status bar (same as the page background) with light
+             icons, so the clock / battery never sit on top of the pink logo. -->
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:statusBarColor">#0a0a0f</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

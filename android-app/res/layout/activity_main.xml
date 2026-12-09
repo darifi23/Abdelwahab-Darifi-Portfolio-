@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The WebView sits inside this container, NOT as the root view: a
+     WebView ignores setPadding for its page content, so the top offset
+     that keeps the header below the status bar has to be the container's
+     top padding (a FrameLayout lays its children out inside its padding).
+     v1.3.1/v1.3.2 padded the WebView itself and nothing moved. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0a0a0f"
+    android:fitsSystemWindows="true">
+    <WebView
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>
