@@ -958,6 +958,76 @@
         .btn::after{display:none}
         html{scroll-behavior:auto}
       }
+
+      /* ============ TABLET FIXES v8 — screens 1020px and under ============
+         Three fixes only; desktop (>1020px) is untouched.
+         1) The diagonal maroon panel becomes a narrower, gentler wedge on
+            the far right, and the hero copy keeps its desktop 620px column,
+            so the headline ends, the intro paragraph and the Contact Me
+            button all sit on the dark background — never on maroon. The
+            panel stays visible as an accent along the right edge.
+         2) The header collapses to the hamburger menu at 1020px and under,
+            exactly like on phones: no wrapped nav links, no wrapped
+            Résumé CV / Let's Work Together buttons, no taller header.
+            The logo name and subtitle each stay on one line.
+         3) The four hero mini service cards lay out 2×2 with a little
+            less hero spacing, so each card is wide and readable and the
+            grid fits the first screen instead of being cut off. */
+
+      @keyframes shapeDriftTablet{
+        0%,100%{transform:rotate(12deg) translate3d(0,0,0)}
+        50%{transform:rotate(12deg) translate3d(-8px,-12px,0)}
+      }
+      @keyframes shapeDriftPhone{
+        0%,100%{transform:rotate(6deg) translate3d(0,0,0)}
+        50%{transform:rotate(6deg) translate3d(-6px,-10px,0)}
+      }
+
+      @media (max-width:1020px){
+        /* --- 2) header: hamburger at tablet width, one-line logo --- */
+        nav.main-nav,.header-cta,.header-resume{display:none}
+        .burger{display:flex}
+        .header-in{gap:16px}
+        .brand{flex:none;min-width:0}
+        .brand-name{white-space:nowrap}
+        .brand-role{white-space:nowrap}
+
+        /* --- 1) hero copy keeps its 620px column; maroon wedge clears it --- */
+        .hero-grid{grid-template-columns:minmax(0,620px) 1fr}
+        .hero-shape{
+          width:27%;right:-3%;top:-20%;height:140%;
+          animation-name:shapeDriftTablet;
+        }
+
+        /* --- 3) mini service cards: 2×2 --- */
+        .hero-cards{grid-template-columns:repeat(2,1fr)}
+      }
+
+      /* tablet only (761–1020px): tighten hero spacing so the 2×2 card
+         grid fits the first screen */
+      @media (min-width:761px) and (max-width:1020px){
+        .hero-inner{padding:36px 0 24px}
+        .hero h1{font-size:clamp(38px,5.4vw,56px)}
+        .hero-intro{margin-bottom:24px}
+        .hero-hint{margin-top:16px}
+        .hero-cards{gap:14px;margin-top:30px}
+        .mini-card{padding:16px}
+        .mini-card .ic{width:38px;height:38px;margin-bottom:10px}
+        .scroll-cue{margin-top:20px}
+      }
+
+      /* phones: same wedge idea, pushed further right and gentler, so the
+         full-width phone copy also stays on the dark background while a
+         maroon accent remains visible in the lower-right of the hero */
+      @media (max-width:760px){
+        .hero-shape{
+          width:42%;right:-42%;top:-20%;height:140%;
+          animation-name:shapeDriftPhone;
+        }
+      }
+      @media (prefers-reduced-motion:reduce){
+        .hero-shape{animation:none!important}
+      }
     </style>
   </head>
   <body>
